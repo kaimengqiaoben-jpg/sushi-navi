@@ -98,7 +98,7 @@ if __name__ == "__main__":
         captions=[
             (0, 3, "マグロを仕込む"),
             (18, 22, "血合いや筋を見ながら切り分けます"),
-            (40, 43, "続きは鮨道で"),
+            (40, 43, "続きは鮨遊穂で"),
             (43, 45, "sushi-blog-five.vercel.app"),
         ],
         out_path=main_clip,
@@ -113,7 +113,7 @@ if __name__ == "__main__":
         footage, start=8, dur=12,
         captions=[
             (0, 3, "本物の仕込み、見せます"),
-            (9, 12, "鮨道 SUSHIDO"),
+            (9, 12, "鮨遊穂 YUHO SUSHI"),
         ],
         out_path=out_dir / "02_teaser_12s.mp4",
     )

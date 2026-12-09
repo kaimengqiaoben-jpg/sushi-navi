@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { author } from '../data/authors';
 import { getVisibleCategories } from '../lib/content';
 
-const title = '鮨道 SUSHIDO';
+const title = '鮨遊穂 YUHO SUSHI';
 const description = '現役寿司職人が、板場から書く。技術・道具・キャリア・海外・経営を、実務の言葉で記録する専門メディア。';
 
 const categoryList = await getVisibleCategories();
@@ -42,13 +42,24 @@ const websiteJsonLd = {
       class="absolute inset-0 w-full h-full object-cover opacity-25"
     />
     <div class="relative mx-auto max-w-5xl px-5 py-24 md:py-36">
-      <p class="font-display italic text-gold text-sm tracking-widest mb-6">SUSHIDO</p>
+      <p class="font-display italic text-gold text-sm tracking-widest mb-6">YUHO SUSHI</p>
       <h1 class="font-serif text-4xl md:text-6xl leading-[1.3] text-ink max-w-3xl">
         板場からしか<br />書けないことを書く。
       </h1>
       <p class="mt-8 text-ink-70 max-w-xl leading-loose bg-paper/70 inline-block">
         {description}
       </p>
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-ink text-paper">
+    <div class="mx-auto max-w-5xl px-5 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <p class="leading-relaxed">
+        2029年春、独立開業予定。開業準備やクラウドファンディングの情報をメール・LINEでお届けします。
+      </p>
+      <a href="/signup/" class="inline-block border border-paper px-6 py-2.5 text-sm whitespace-nowrap hover:bg-paper hover:text-ink transition-colors">
+        開業のお知らせを受け取る →
+      </a>
     </div>
   </section>
 

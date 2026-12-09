@@ -1,0 +1,69 @@
+---
+// Brevoの登録フォームで「Redirection after subscription」にこのページのURLを設定すると、
+// 登録完了後にここへ飛んでくる（設定方法は src/data/config.ts の BREVO_SIGNUP_URL コメント参照）。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="ご登録ありがとうございます" description="開業お知らせ登録、ありがとうございます。" noindex={true}>
+  <article class="mx-auto max-w-2xl px-5 py-20 md:py-28">
+    <div class="flex items-center justify-between mb-10">
+      <p class="font-display italic text-gold text-sm tracking-widest">THANK YOU</p>
+      <div class="flex border border-line text-xs">
+        <button data-lang-btn="ja" class="px-3 py-1.5 bg-ink text-paper" aria-pressed="true">日本語</button>
+        <button data-lang-btn="en" class="px-3 py-1.5 text-ink-70" aria-pressed="false">English</button>
+      </div>
+    </div>
+
+    <div data-lang="ja">
+      <h1 class="font-serif text-3xl md:text-4xl text-ink mb-8">ご登録ありがとうございます</h1>
+      <div class="prose prose-sushido max-w-none prose-p:text-ink-70 prose-p:leading-loose">
+        <p>
+          開業に関する最新情報、クラウドファンディングの開始日時などは、登録いただいたメールでいち早くお届けします。
+        </p>
+        <p>
+          あわせてInstagram（<a href="https://instagram.com/kaimuha" target="_blank" rel="noopener noreferrer" class="text-accent border-b border-accent">@kaimuha</a>）・
+          <a href="/note/" class="text-accent border-b border-accent">note</a>もチェックしていただけると嬉しいです。
+        </p>
+      </div>
+    </div>
+
+    <div data-lang="en" class="hidden">
+      <h1 class="font-serif text-3xl md:text-4xl text-ink mb-8">Thank you for signing up</h1>
+      <div class="prose prose-sushido max-w-none prose-p:text-ink-70 prose-p:leading-loose">
+        <p>
+          You'll be the first to hear opening progress updates and the crowdfunding launch date by email.
+        </p>
+        <p>
+          Feel free to follow along on Instagram (<a href="https://instagram.com/kaimuha" target="_blank" rel="noopener noreferrer" class="text-accent border-b border-accent">@kaimuha</a>) and
+          <a href="/note/" class="text-accent border-b border-accent">note</a> too.
+        </p>
+      </div>
+    </div>
+
+    <a href="/" class="inline-block mt-10 text-sm text-accent border-b border-accent">
+      <span data-lang="ja">トップページへ戻る →</span>
+      <span data-lang="en" class="hidden">Back to home →</span>
+    </a>
+  </article>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]');
+  const blocks = document.querySelectorAll<HTMLElement>('[data-lang]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.langBtn;
+      blocks.forEach((el) => {
+        el.classList.toggle('hidden', el.dataset.lang !== lang);
+      });
+      buttons.forEach((b) => {
+        const active = b.dataset.langBtn === lang;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-paper', active);
+        b.classList.toggle('text-ink-70', !active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+</script>

@@ -1,0 +1,111 @@
+---
+// 開業お知らせ登録ページ。日英の文言はJSで出し分け（サイト全体のi18nルーティングは導入していない、この1ページだけの軽量対応）。
+// 送信先の設定方法は src/data/config.ts の BREVO_SIGNUP_URL / LINE_OFFICIAL_URL のコメントを参照。
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BREVO_SIGNUP_URL, LINE_OFFICIAL_URL } from '../../data/config';
+---
+
+<BaseLayout
+  title="開業のお知らせを受け取る"
+  description="2029年春、独立開業予定。クラウドファンディングや開業準備の最新情報をメール・LINEでお届けします。"
+>
+  <article class="mx-auto max-w-2xl px-5 py-20 md:py-28">
+    <div class="flex items-center justify-between mb-10">
+      <p class="font-display italic text-gold text-sm tracking-widest">LAUNCH UPDATES</p>
+      <div class="flex border border-line text-xs">
+        <button id="lang-ja" data-lang-btn="ja" class="px-3 py-1.5 bg-ink text-paper" aria-pressed="true">日本語</button>
+        <button id="lang-en" data-lang-btn="en" class="px-3 py-1.5 text-ink-70" aria-pressed="false">English</button>
+      </div>
+    </div>
+
+    <div data-lang="ja">
+      <h1 class="font-serif text-3xl md:text-4xl text-ink mb-8">開業のお知らせを受け取る</h1>
+      <div class="prose prose-sushido max-w-none prose-p:text-ink-70 prose-p:leading-loose mb-10">
+        <p>
+          2029年春、独立して自分の寿司店を開業する予定です。開業に向けてクラウドファンディングも予定しています。
+          ご登録いただくと、準備の様子やクラウドファンディング開始のお知らせを他のどこよりも早くお届けします。
+        </p>
+      </div>
+    </div>
+
+    <div data-lang="en" class="hidden">
+      <h1 class="font-serif text-3xl md:text-4xl text-ink mb-8">Get Opening Updates</h1>
+      <div class="prose prose-sushido max-w-none prose-p:text-ink-70 prose-p:leading-loose mb-10">
+        <p>
+          I'm opening my own sushi restaurant in spring 2029, with a crowdfunding campaign planned ahead of launch.
+          Sign up to be the first to hear about progress and the crowdfunding launch date.
+        </p>
+      </div>
+    </div>
+
+    <section class="border border-line p-8 mb-10">
+      <p class="text-ink-40 text-xs tracking-widest mb-4">EMAIL</p>
+      {
+        BREVO_SIGNUP_URL ? (
+          <a
+            href={BREVO_SIGNUP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block border border-ink px-6 py-2.5 text-sm hover:bg-ink hover:text-paper transition-colors"
+          >
+            <span data-lang="ja">メールで登録する →</span>
+            <span data-lang="en" class="hidden">Sign up by email →</span>
+          </a>
+        ) : (
+          <p class="text-ink-40 text-sm">
+            <span data-lang="ja">（登録フォーム準備中です）</span>
+            <span data-lang="en" class="hidden">(Signup form coming soon)</span>
+          </p>
+        )
+      }
+    </section>
+
+    <section class="border border-line p-8">
+      <p class="text-ink-40 text-xs tracking-widest mb-4">LINE</p>
+      {
+        LINE_OFFICIAL_URL ? (
+          <a
+            href={LINE_OFFICIAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block border border-ink px-6 py-2.5 text-sm hover:bg-ink hover:text-paper transition-colors"
+          >
+            <span data-lang="ja">LINE公式アカウントを友だち追加 →</span>
+            <span data-lang="en" class="hidden">Add on LINE →</span>
+          </a>
+        ) : (
+          <p class="text-ink-40 text-sm">
+            <span data-lang="ja">（LINE公式アカウント準備中です）</span>
+            <span data-lang="en" class="hidden">(LINE account coming soon)</span>
+          </p>
+        )
+      }
+    </section>
+
+    <p class="mt-10 text-sm">
+      <span data-lang="ja">運営者について詳しくは<a href="/about/" class="text-accent border-b border-accent">こちら</a>をご覧ください。</span>
+      <span data-lang="en" class="hidden">Learn more <a href="/about/" class="text-accent border-b border-accent">about me here</a>.</span>
+    </p>
+  </article>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]');
+  const blocks = document.querySelectorAll<HTMLElement>('[data-lang]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.langBtn;
+      blocks.forEach((el) => {
+        el.classList.toggle('hidden', el.dataset.lang !== lang);
+      });
+      buttons.forEach((b) => {
+        const active = b.dataset.langBtn === lang;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-paper', active);
+        b.classList.toggle('text-ink-70', !active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+</script>

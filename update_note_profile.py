@@ -2,9 +2,9 @@
 from playwright.sync_api import sync_playwright
 import time
 
-NEW_NAME = "鮨道 SUSHIDO"
+NEW_NAME = "鮨遊穂 YUHO SUSHI"
 NEW_BIO = (
-    "現役の寿司職人が個人で運営する専門メディア「鮨道 SUSHIDO」。"
+    "現役の寿司職人が個人で運営する専門メディア「鮨遊穂 YUHO SUSHI」。"
     "技術・道具・キャリア・海外・経営を実務の言葉で記録。"
     "▶https://sushi-blog-five.vercel.app"
 )

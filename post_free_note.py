@@ -9,7 +9,7 @@ FREE_DIR = BLOG_DIR / "note-articles" / "free_new"
 SESSION_FILE = BLOG_DIR / "note_session.json"
 LOG_FILE = BLOG_DIR / "free_post_log.txt"
 NOTE_NEW_URL = "https://note.com/notes/new"
-HASHTAGS = ["寿司職人", "鮨道", "SUSHIDO", "未経験転職", "寿司"]
+HASHTAGS = ["寿司職人", "鮨遊穂", "YUHO SUSHI", "未経験転職", "寿司"]
 
 FILES = [
     "09_shikaku_seiri.md",

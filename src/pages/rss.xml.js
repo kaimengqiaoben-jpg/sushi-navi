@@ -24,7 +24,7 @@ export async function GET(context) {
   all.sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 
   return rss({
-    title: '鮨道 SUSHIDO',
+    title: '鮨遊穂 YUHO SUSHI',
     description: '現役寿司職人が、板場から書く。技術・道具・キャリア・海外・経営の専門メディア。',
     site: context.site,
     items: all,

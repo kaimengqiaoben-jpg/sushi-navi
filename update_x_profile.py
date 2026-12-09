@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""既存Xアカウント(@wyp42)の表示名・Bioを鮨道ブランドに更新する。
+"""既存Xアカウント(@wyp42)の表示名・Bioを鮨遊穂ブランドに更新する。
 ハンドル(@wyp42)自体は変更しない（既存フォロワー・過去の言及リンクを維持するため）。
 
 前提: x_session.json が用意済みであること（通常ブラウザでログイン後にcookieを
@@ -8,10 +8,10 @@ DevToolsでコピーして取得。note.comと同じ手順）。
 from playwright.sync_api import sync_playwright
 import time
 
-NEW_NAME = "kaimu｜鮨道 SUSHIDO"
+NEW_NAME = "kaimu｜鮨遊穂 YUHO SUSHI"
 NEW_BIO = (
     "現役寿司職人｜江戸前・カウンター8席｜道具と技術のリアルを発信｜"
-    "鮨道 SUSHIDO運営 ▶https://sushi-blog-five.vercel.app"
+    "鮨遊穂 YUHO SUSHI運営 ▶https://sushi-blog-five.vercel.app"
 )
 
 with sync_playwright() as p:

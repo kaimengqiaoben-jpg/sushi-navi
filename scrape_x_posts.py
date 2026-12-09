@@ -19,8 +19,8 @@ SESSION_FILE = BLOG_DIR / "x_session.json"
 OUT_FILE = BLOG_DIR / "x_posts_review.json"
 PROFILE_URL = "https://x.com/wyp42"
 
-# 寿司/鮨道関連らしさの簡易キーワード判定（あくまで参考フラグ。最終判断は人間が行う）
-SUSHI_KEYWORDS = ["寿司", "鮨", "sushi", "SUSHIDO", "職人", "包丁", "シャリ", "ネタ", "板前", "カウンター"]
+# 寿司/鮨遊穂関連らしさの簡易キーワード判定（あくまで参考フラグ。最終判断は人間が行う）
+SUSHI_KEYWORDS = ["寿司", "鮨", "sushi", "YUHO SUSHI", "職人", "包丁", "シャリ", "ネタ", "板前", "カウンター"]
 
 
 def load_existing():

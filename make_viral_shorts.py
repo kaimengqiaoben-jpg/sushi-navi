@@ -72,7 +72,7 @@ if __name__ == "__main__":
     hook_text_clip(hook, "包丁1本の仕事", hook, duration=1.2)
     slow_clip(footage, start=8, dur=10, out_path=main, speed=0.5, captions=[
         (0, 3, "スローで見る、プロの一太刀"),
-        (16, 20, "鮨道 SUSHIDO"),
+        (16, 20, "鮨遊穂 YUHO SUSHI"),
     ])
     concat_videos([hook, main], out_dir / "A_slow_satisfying.mp4")
     hook.unlink()
@@ -88,7 +88,7 @@ if __name__ == "__main__":
     hook_text_clip(hookB, "寿司屋のマグロ\nこうやって仕込まれてる", hookB, duration=1.8, fontsize=52)
     quick_clip(footage, start=2, dur=4, out_path=c1, captions=[(0, 4, "届いた塊をまず開ける")])
     quick_clip(footage, start=10, dur=4, out_path=c2, captions=[(0, 4, "血合いと筋を見極めて切る")])
-    quick_clip(footage, start=38, dur=5, out_path=c3, captions=[(0, 3, "並べて完成"), (3, 5, "鮨道 SUSHIDO")])
+    quick_clip(footage, start=38, dur=5, out_path=c3, captions=[(0, 3, "並べて完成"), (3, 5, "鮨遊穂 YUHO SUSHI")])
     concat_videos([hookB, c1, c2, c3], out_dir / "B_curiosity_montage.mp4")
     for f in [hookB, c1, c2, c3]:
         f.unlink()
@@ -103,7 +103,7 @@ if __name__ == "__main__":
         (0, 4, "大きい塊のまま仕入れます"),
         (5, 9, "空気に触れる面を減らして"),
         (10, 14, "鮮度と食感を守るためです"),
-        (17, 20, "続きは鮨道で"),
+        (17, 20, "続きは鮨遊穂で"),
     ])
     concat_videos([hookC, mainC], out_dir / "C_question_payoff.mp4")
     hookC.unlink()
